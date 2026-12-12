@@ -102,7 +102,7 @@ class OrdenController extends Controller
         $tallerId = $this->obtenerTallerIdDelUsuario();
 
         if (!$tallerId) {
-            return view('taller.ordenes.index', [
+            return view('Taller.ordenes.index', [
                 'ordenes' => [],
                 'search' => '',
                 'filterEstado' => '',
@@ -199,7 +199,7 @@ class OrdenController extends Controller
             }
         }
 
-        return view('taller.ordenes.index', [
+        return view('Taller.ordenes.index', [
             'ordenes' => $ordenes,
             'search' => $search,
             'filterEstado' => $filterEstado,
@@ -225,7 +225,7 @@ class OrdenController extends Controller
             $tallerId
         );
 
-        return view('taller.ordenes.create', [
+        return view('Taller.ordenes.create', [
             'estados' => self::ESTADOS,
             'personal' => $personal,
         ]);
@@ -589,7 +589,7 @@ class OrdenController extends Controller
             Log::warning('Error cargando evidencias: ' . $e->getMessage());
         }
 
-        return view('taller.ordenes.show', [
+        return view('Taller.ordenes.show', [
             'orden' => $orden,
             'fallas' => $fallas,
             'evidencias' => $evidencias,
@@ -638,7 +638,7 @@ class OrdenController extends Controller
             }
         }
 
-        return view('taller.ordenes.imprimir', [
+        return view('Taller.ordenes.imprimir', [
             'orden' => $orden,
             'fallas' => $fallas,
             'tallerData' => $tallerData,
@@ -704,7 +704,7 @@ class OrdenController extends Controller
             $tallerId
         );
 
-        return view('taller.ordenes.edit', [
+        return view('Taller.ordenes.edit', [
             'orden' => $orden,
             'fallas' => $fallas,
             'estados' => self::ESTADOS,

@@ -96,7 +96,7 @@ class DashboardController extends Controller
         $resenasRecientes = [];
 
         if (!$this->firestoreDb || !$user) {
-            return view('taller.dashboard', compact(
+            return view('Taller.dashboard', compact(
                 'tallerData', 'stats', 'ordenesHoy', 'ordenesActivas', 'resenasRecientes'
             ));
         }
@@ -120,7 +120,7 @@ class DashboardController extends Controller
             }
 
             if (!$tallerId) {
-                return view('taller.dashboard', compact(
+                return view('Taller.dashboard', compact(
                     'tallerData', 'stats', 'ordenesHoy', 'ordenesActivas', 'resenasRecientes'
                 ));
             }
@@ -280,7 +280,7 @@ class DashboardController extends Controller
             Log::error('Error en DashboardController: ' . $e->getMessage());
         }
 
-        return view('taller.dashboard', compact(
+        return view('Taller.dashboard', compact(
             'tallerData', 'stats', 'ordenesHoy', 'ordenesActivas', 'resenasRecientes'
         ));
     }

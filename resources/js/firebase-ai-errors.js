@@ -19,6 +19,10 @@ export function isRateLimitError(message) {
     return /\b429\b|too many requests|resource.exhausted/i.test(message);
 }
 
+export function isHighDemandError(error) {
+    return /high demand|spikes in demand/i.test(messageOf(error));
+}
+
 export function isModelTimeoutError(message) {
     return /timeout has expired|timed?\s*out|deadline exceeded/i.test(message);
 }

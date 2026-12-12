@@ -219,7 +219,7 @@ if (!$tallerId) {
             ];
         }
 
-        return view('taller.informacion', compact('tallerData', 'tallerId', 'bloques', 'diasSemana'));
+        return view('Taller.informacion', compact('tallerData', 'tallerId', 'bloques', 'diasSemana'));
     }
 
     // Método para actualizar SOLO la información básica

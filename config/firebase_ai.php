@@ -11,6 +11,6 @@ return [
     ],
     'app_check' => [
         'recaptcha_site_key' => env('FIREBASE_AI_APPCHECK_SITE_KEY'),
-        'debug' => env('FIREBASE_AI_APPCHECK_DEBUG', true),
+        'debug' => env('FIREBASE_AI_APPCHECK_DEBUG', false),
     ],
 ];

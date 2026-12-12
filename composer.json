@@ -10,7 +10,6 @@
     "license": "MIT",
     "require": {
         "php": "^8.2",
-        "erag/laravel-pwa": "*",
         "google/cloud-core": "*",
         "google/cloud-firestore": "*",
         "grpc/grpc": "*",

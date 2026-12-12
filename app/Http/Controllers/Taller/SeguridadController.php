@@ -68,7 +68,7 @@ class SeguridadController extends Controller
     public function index()
     {
         $user = session('firebase_user');
-        return view('taller.seguridad', compact('user'));
+        return view('Taller.seguridad', compact('user'));
     }
 
     public function updateEmail(Request $request)

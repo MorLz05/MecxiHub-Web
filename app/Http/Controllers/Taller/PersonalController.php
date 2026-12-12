@@ -94,7 +94,7 @@ class PersonalController extends Controller
         $tallerId = $this->obtenerTallerIdDelUsuario();
 
         if (!$tallerId) {
-            return view('taller.personal.index', [
+            return view('Taller.personal.index', [
                 'personal' => [],
                 'search' => '',
                 'filterEstado' => '',
@@ -153,7 +153,7 @@ class PersonalController extends Controller
             return strcasecmp($a['nombre'] ?? '', $b['nombre'] ?? '');
         });
 
-        return view('taller.personal.index', [
+        return view('Taller.personal.index', [
             'personal' => array_values($personal),
             'search' => $search,
             'filterEstado' => $filterEstado,

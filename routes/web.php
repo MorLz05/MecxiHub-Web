@@ -282,7 +282,7 @@ Route::middleware(['taller', 'no-cache'])->prefix('taller')->name('taller.')->gr
 
     // Planes
     Route::get('/planes', function () {
-        return view('taller.planes');
+        return view('Taller.planes');
     })->name('planes');
 
     // Seguridad

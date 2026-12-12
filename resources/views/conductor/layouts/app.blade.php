@@ -10,7 +10,8 @@
 
     <title>@yield('title', 'MecxiHub - Tu auto, en las mejores manos')</title>
 
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
 
     <link rel="icon" href="{{ asset('favicon.ico') }}" type="image/x-icon">
 
@@ -19,6 +20,24 @@
 
     <!-- Alpine.js -->
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.3/dist/cdn.min.js"></script>
+
+    <!-- Configuración personalizada de Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            blue: '#0d4cd3',
+                            darkblue: '#083396',
+                            orange: '#ff6b00',
+                            lightbg: '#f4f6fa'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
 
     {{-- Para estilos específicos de la página si fuesen necesarios --}}
     @stack('styles')
@@ -37,26 +56,7 @@
     {{-- Para scripts específicos de la página --}}
     @stack('scripts')
 
-    <script>
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', function () {
-                navigator.serviceWorker.getRegistrations().then(function (registrations) {
-                    registrations.forEach(function (registration) {
-                        registration.unregister();
-                    });
-                });
-                caches.keys().then(function (cacheNames) {
-                    cacheNames
-                        .filter(function (cacheName) {
-                            return cacheName.startsWith('offline-cache-');
-                        })
-                        .forEach(function (cacheName) {
-                            caches.delete(cacheName);
-                        });
-                });
-            });
-        }
-    </script>
+    @include('partials.unregister-old-service-worker')
 </body>
 
 </html>

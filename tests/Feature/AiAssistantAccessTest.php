@@ -65,5 +65,19 @@ test('an authenticated workshop user can open the responsive assistant view', fu
         ])
         ->get(route('taller.asistente'))
         ->assertOk()
-        ->assertSee('Chat de asistencia mecánica');
+        ->assertSee('Chat de asistencia mecánica')
+        ->assertSee('"debug":false', false)
+        ->assertSee('"appCheckDebug":false', false);
+});
+
+test('assistant pages remove PWA installation and unregister the old service worker', function () {
+    $this->withoutVite()
+        ->withSession([
+            'firebase_user' => ['uid' => 'workshop-user', 'rol' => 'Administrador'],
+        ])
+        ->get(route('taller.asistente'))
+        ->assertOk()
+        ->assertDontSee('<link rel="manifest"', false)
+        ->assertDontSee('navigator.serviceWorker.register', false)
+        ->assertSee('navigator.serviceWorker.getRegistrations()', false);
 });

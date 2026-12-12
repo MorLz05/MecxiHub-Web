@@ -7,6 +7,7 @@ import {
 import { getToken } from 'firebase/app-check';
 import {
     classifyError,
+    isHighDemandError,
     isRateLimitError,
     isRetryableProviderError,
     logQuotaRetryWindow,
@@ -304,11 +305,12 @@ async function startChat() {
             return await chat.sendMessageStream(parts);
         } catch (error) {
             const message = error instanceof Error ? error.message : String(error);
-            if (!isRateLimitError(message) || !fallbackAvailable || activeModel === MECXIBOT_FALLBACK_MODEL) {
+            const rateLimited = isRateLimitError(message);
+            if ((!rateLimited && !isHighDemandError(error)) || !fallbackAvailable || activeModel === MECXIBOT_FALLBACK_MODEL) {
                 throw error;
             }
 
-            console.warn('[MecxiBot] El modelo principal alcanzó su cuota; usando el modelo de respaldo.');
+            console.warn('[MecxiBot] El modelo principal está temporalmente saturado; usando el modelo de respaldo.');
             let previous = [];
             try {
                 previous = await chat.getHistory();
@@ -321,7 +323,11 @@ async function startChat() {
             fetch(chatElement.dataset.logUrl, {
                 method: 'POST',
                 headers: requestHeaders(),
-                body: JSON.stringify({ category: 'model_fallback', stage: 'gemini', status: 429 }),
+                body: JSON.stringify({
+                    category: 'model_fallback',
+                    stage: 'gemini',
+                    status: rateLimited ? 429 : 500,
+                }),
                 keepalive: true,
             }).catch(() => {});
             return chat.sendMessageStream(parts);

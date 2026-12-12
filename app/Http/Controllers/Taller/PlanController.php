@@ -127,6 +127,6 @@ class PlanController extends Controller
         }
         unset($plan);
 
-        return view('taller.planes', compact('planes'));
+        return view('Taller.planes', compact('planes'));
     }
 }

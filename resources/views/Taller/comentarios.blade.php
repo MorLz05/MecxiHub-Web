@@ -1,4 +1,4 @@
-@extends('taller.layouts.app')
+@extends('Taller.layouts.app')
 
 @section('title', 'Comentarios - ' . Str::limit(strip_tags($taller['nombre'] ?? 'Panel Taller'), 60))
 @section('content')

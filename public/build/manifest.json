@@ -1,6 +1,6 @@
 {
   "resources/css/app.css": {
-    "file": "assets/app-gekJm06N.css",
+    "file": "assets/app-Co6uiqES.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -15,7 +15,7 @@
     "isEntry": true
   },
   "resources/js/firebase-ai-chat.js": {
-    "file": "assets/firebase-ai-chat-D2x2XF6j.js",
+    "file": "assets/firebase-ai-chat-BTG7sjXF.js",
     "name": "firebase-ai-chat",
     "src": "resources/js/firebase-ai-chat.js",
     "isEntry": true,

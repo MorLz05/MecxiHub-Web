@@ -1,4 +1,4 @@
-@extends('taller.layouts.app')
+@extends('Taller.layouts.app')
 
 @section('title', 'Personal del Taller - MecxiHub')
 

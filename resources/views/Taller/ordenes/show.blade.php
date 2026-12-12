@@ -1,4 +1,4 @@
-@extends('taller.layouts.app')
+@extends('Taller.layouts.app')
 
 @section('title', 'Orden ' . Str::limit(strip_tags($orden['folio'] ?? ''), 40) . ' - MecxiHub')
 @section('content')

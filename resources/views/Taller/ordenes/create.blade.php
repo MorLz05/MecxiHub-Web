@@ -1,4 +1,4 @@
-@extends('taller.layouts.app')
+@extends('Taller.layouts.app')
 
 @section('title', 'Nueva Orden de Trabajo - MecxiHub')
 

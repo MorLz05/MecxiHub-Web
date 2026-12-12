@@ -7,7 +7,23 @@
     <title>@yield('title', 'Panel Gestor - MecxiHub')</title>
     <link rel="icon" href="{{ asset('favicon.ico') }}" type="image/x-icon">
 
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            blue: '#0039A6',
+                            darkblue: '#002677',
+                            orange: '#FF6B00',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
 
     <style>
         /* Sidebar scrollbar fino */
@@ -142,6 +158,7 @@
             mq.addEventListener('change', syncWithViewport);
         });
     </script>
+    @include('partials.unregister-old-service-worker')
 </body>
 
 </html>

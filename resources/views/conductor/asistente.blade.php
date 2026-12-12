@@ -13,7 +13,8 @@
             'appId' => config('firebase_ai.web.app_id'),
         ],
         'recaptchaSiteKey' => config('firebase_ai.app_check.recaptcha_site_key'),
-        'debug' => app()->environment('local') && config('firebase_ai.app_check.debug'),
+        'debug' => app()->environment('local') && config('app.debug'),
+        'appCheckDebug' => app()->environment('local') && config('firebase_ai.app_check.debug'),
     ];
 @endphp
 

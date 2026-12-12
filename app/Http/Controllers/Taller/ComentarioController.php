@@ -171,7 +171,7 @@ class ComentarioController extends Controller
             $resenas = array_values($resenas);
         }
 
-        return view('taller.comentarios', [
+        return view('Taller.comentarios', [
             'taller' => $taller,
             'resenas' => $resenas,
             'promedio' => $promedio,

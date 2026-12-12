@@ -974,7 +974,7 @@ class FirebaseAuthController extends Controller
     // Vista temporal para el dashboard del taller
     public function tallerDashboard()
     {
-        return view('taller.dashboard');
+        return view('Taller.dashboard');
     }
 
     public function conductorDashboard(\App\Http\Controllers\Conductor\Dashboard\ServicioController $servicioController)

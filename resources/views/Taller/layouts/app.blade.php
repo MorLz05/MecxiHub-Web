@@ -13,8 +13,26 @@
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
         rel="stylesheet">
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="icon" href="{{ asset('favicon.ico') }}" type="image/x-icon">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-orange': '#FF8800',
+                        'brand-blue': '#0066FF',
+                        'brand-darkblue': '#001B5E',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
 
     <style>
         * {
@@ -60,7 +78,7 @@
     <div class="flex h-screen overflow-hidden">
 
         <!-- Sidebar Izquierdo / Navbar -->
-        @include('taller.layouts.navbar')
+        @include('Taller.layouts.navbar')
 
         <!-- Main Content Area -->
         <div class="flex-1 flex flex-col min-w-0 overflow-y-auto bg-slate-50">
@@ -75,6 +93,7 @@
 
     <!-- Scripts base -->
     @stack('scripts')
+    @include('partials.unregister-old-service-worker')
 </body>
 
 </html>
